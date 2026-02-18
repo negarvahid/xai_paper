@@ -1,0 +1,573 @@
+======================================================================
+STRUCTURAL WALL DATA ENGINEERING & ML PIPELINE
+======================================================================
+
+[1] Loading and cleaning data...
+Loaded 579 samples with 26 features
+
+[2] Exploratory Data Analysis...
+
+======================================================================
+EXPLORATORY DATA ANALYSIS
+======================================================================
+
+Shape: (579, 26)
+
+Column Types:
+Specimen                object
+Thickness_mm           float64
+Length_mm              float64
+Height_mm              float64
+Shear_Span_Ratio       float64
+Aspect_Ratio           float64
+Walls_Cross_Section    float64
+Failure_Type           float64
+Curvature_Type         float64
+Axial_Load_Ratio       float64
+fc_MPa                 float64
+rho_bl_pct             float64
+fybl_MPa               float64
+rho_sh_pct             float64
+rho_t_pct              float64
+fy_MPa                 float64
+rho_l_pct              float64
+fyl_MPa                float64
+Ab_Ag                  float64
+lw_tw                  float64
+rho_l_fyl_fc           float64
+rho_t_fyt_fc           float64
+rho_sh_fysh_fc         float64
+rho_bl_fybl_fc         float64
+Max_Shear_Force_kN     float64
+V_sqrt_fc              float64
+dtype: object
+
+Missing Values (%):
+fybl_MPa              8.462867
+Failure_Type          7.253886
+rho_sh_pct            5.354059
+fy_MPa                2.072539
+fyl_MPa               2.072539
+Ab_Ag                 1.554404
+lw_tw                 1.208981
+rho_bl_pct            0.690846
+Max_Shear_Force_kN    0.345423
+dtype: float64
+
+Numeric Summary Statistics:
+                     count         mean          std       min           max
+Thickness_mm         579.0   123.618912    50.763820   16.0000    304.800000
+Length_mm            579.0  1395.749611   611.734067  400.0000   3500.000000
+Height_mm            579.0  1975.513731  1179.253591  150.0000  12000.000000
+Shear_Span_Ratio     579.0     1.579612     0.904728    0.2500      7.380000
+Aspect_Ratio         579.0     1.517866     0.806396    0.2500      7.384615
+Walls_Cross_Section  579.0     1.630397     0.826575    1.0000      3.000000
+Failure_Type         537.0     2.022346     0.863579    0.0000      3.000000
+Curvature_Type       579.0     1.101900     0.302778    1.0000      2.000000
+Axial_Load_Ratio     579.0     0.109523     0.417133    0.0000      9.796833
+fc_MPa               579.0    38.764155    20.169903   12.3000    137.500000
+rho_bl_pct           575.0     3.145227     3.113963    0.0000     27.911111
+fybl_MPa             530.0   477.249986   143.376925    0.0000   1450.800000
+rho_sh_pct           548.0     0.702841     0.817064    0.0000      9.570000
+rho_t_pct            579.0     0.609024     0.352360    0.1100      2.415385
+fy_MPa               567.0   472.450798   149.480926  160.0000   1450.800000
+rho_l_pct            579.0     0.656036     0.572287    0.0036      6.250000
+fyl_MPa              567.0   477.982866   148.734733  160.0000   1450.800000
+Ab_Ag                570.0     0.181809     0.087950    0.0000      0.455814
+lw_tw                572.0    12.691438     6.629353    4.0000     45.000000
+rho_l_fyl_fc         579.0     8.725483     9.399752    0.0000    145.696108
+rho_t_fyt_fc         579.0     7.979429     4.952676    0.0000     54.196593
+rho_sh_fysh_fc       579.0     8.648339    10.924163    0.0000     85.026465
+rho_bl_fybl_fc       579.0    44.833293    50.801697    0.0000    315.203065
+Max_Shear_Force_kN   577.0   665.296395   636.848318   15.3000   2831.282700
+V_sqrt_fc            579.0     7.196537     4.401456    0.0000     23.770253
+
+EDA plots saved to eda_plots.png
+
+[3] Basic Feature Engineering...
+
+Engineered 32 total features
+
+[3b] Advanced Feature Engineering (Physics-based, Interactions, Polynomials)...
+
+======================================================================
+ADVANCED FEATURE ENGINEERING FOR SCARCE DATA
+======================================================================
+
+[1] Physics-Based Features...
+[2] Geometric Features...
+[3] Reinforcement Features...
+[4] Interaction Features...
+[5] Polynomial Features...
+[6] Ratio Features...
+[7] Categorical Encoding...
+[8] Binned Features...
+
+>> Created 56 new features (total: 88)
+
+[4] Comparing Imputation Strategies...
+
+======================================================================
+COMPARING IMPUTATION STRATEGIES
+======================================================================
+
+Testing mean imputation...
+Imputed data using 'mean' strategy
+  - Before: 511 missing values
+  - After:  0 missing values
+  CV RMSE: 2.2768 (+/- 0.3316)
+
+Testing median imputation...
+Imputed data using 'median' strategy
+  - Before: 511 missing values
+  - After:  0 missing values
+  CV RMSE: 2.2877 (+/- 0.3215)
+
+Testing knn imputation...
+Imputed data using 'knn' strategy
+  - Before: 511 missing values
+  - After:  0 missing values
+  CV RMSE: 2.2832 (+/- 0.3340)
+
+Testing iterative imputation...
+Imputed data using 'iterative' strategy
+  - Before: 511 missing values
+  - After:  0 missing values
+  CV RMSE: 2.2483 (+/- 0.3074)
+
+>> Best imputation strategy: iterative
+
+[5] Applying Best Imputation...
+Imputed data using 'iterative' strategy
+  - Before: 511 missing values
+  - After:  0 missing values
+
+[5b] Analyzing Feature Distributions...
+
+======================================================================
+SKEWNESS ANALYSIS
+======================================================================
+Feature                     Skewness Status         
+--------------------------------------------------
+Height_mm                      1.730 HIGHLY SKEWED  
+Curvature_Type                 2.632 HIGHLY SKEWED  
+Axial_Load_Ratio              21.710 HIGHLY SKEWED  
+fc_MPa                         1.793 HIGHLY SKEWED  
+rho_bl_pct                     2.692 HIGHLY SKEWED  
+fybl_MPa                       1.553 HIGHLY SKEWED  
+rho_t_pct                      1.276 HIGHLY SKEWED  
+fy_MPa                         1.645 HIGHLY SKEWED  
+rho_l_pct                      3.590 HIGHLY SKEWED  
+fyl_MPa                        1.693 HIGHLY SKEWED  
+lw_tw                          1.624 HIGHLY SKEWED  
+rho_l_fyl_fc                   7.837 HIGHLY SKEWED  
+rho_t_fyt_fc                   2.236 HIGHLY SKEWED  
+rho_sh_fysh_fc                 2.312 HIGHLY SKEWED  
+rho_bl_fybl_fc                 2.326 HIGHLY SKEWED  
+Max_Shear_Force_kN             1.435 HIGHLY SKEWED  
+V_sqrt_fc                      1.047 HIGHLY SKEWED  
+Area_mm2                       1.321 HIGHLY SKEWED  
+Total_Rho                      2.744 HIGHLY SKEWED  
+Sum_Rho_Ratio                  1.969 HIGHLY SKEWED  
+fc_x_ALR                      20.835 HIGHLY SKEWED  
+AR_x_SSR                       6.389 HIGHLY SKEWED  
+Vc_proxy                       1.481 HIGHLY SKEWED  
+Vs_proxy                       2.508 HIGHLY SKEWED  
+Mn_proxy                       5.030 HIGHLY SKEWED  
+Shear_Flex_Ratio              16.934 HIGHLY SKEWED  
+Slenderness                    2.049 HIGHLY SKEWED  
+Axial_Stress                  20.835 HIGHLY SKEWED  
+Volume_mm3                     2.560 HIGHLY SKEWED  
+Surface_Area                   1.744 HIGHLY SKEWED  
+Section_Modulus                2.636 HIGHLY SKEWED  
+Moment_Inertia                 3.657 HIGHLY SKEWED  
+Rho_L_T_Ratio                  7.529 HIGHLY SKEWED  
+Rho_Std                        2.726 HIGHLY SKEWED  
+Rho_Max                        2.821 HIGHLY SKEWED  
+Rho_Min                        1.105 HIGHLY SKEWED  
+Rho_Range                      2.728 HIGHLY SKEWED  
+Omega_l                        7.837 HIGHLY SKEWED  
+Omega_t                        2.227 HIGHLY SKEWED  
+fc_MPa_x_Axial_Load_Ratio     20.835 HIGHLY SKEWED  
+fc_MPa_div_Axial_Load_Ratio      1.915 HIGHLY SKEWED  
+fc_MPa_x_Aspect_Ratio          1.958 HIGHLY SKEWED  
+fc_MPa_div_Aspect_Ratio        1.821 HIGHLY SKEWED  
+fc_MPa_x_Shear_Span_Ratio      1.809 HIGHLY SKEWED  
+fc_MPa_div_Shear_Span_Ratio      1.893 HIGHLY SKEWED  
+Aspect_Ratio_x_Axial_Load_Ratio     21.744 HIGHLY SKEWED  
+Aspect_Ratio_div_Axial_Load_Ratio      2.116 HIGHLY SKEWED  
+Shear_Span_Ratio_x_Axial_Load_Ratio     21.451 HIGHLY SKEWED  
+Shear_Span_Ratio_div_Axial_Load_Ratio      2.292 HIGHLY SKEWED  
+Aspect_Ratio_x_Shear_Span_Ratio      6.389 HIGHLY SKEWED  
+Aspect_Ratio_div_Shear_Span_Ratio      2.862 HIGHLY SKEWED  
+Total_Rho_x_fc_MPa             2.700 HIGHLY SKEWED  
+Total_Rho_div_fc_MPa           2.239 HIGHLY SKEWED  
+Slenderness_x_Axial_Load_Ratio     19.990 HIGHLY SKEWED  
+Slenderness_div_Axial_Load_Ratio      2.497 HIGHLY SKEWED  
+fc_MPa_sq                      3.159 HIGHLY SKEWED  
+fc_MPa_sqrt                    1.106 HIGHLY SKEWED  
+Axial_Load_Ratio_sq           23.996 HIGHLY SKEWED  
+Axial_Load_Ratio_sqrt          3.793 HIGHLY SKEWED  
+Aspect_Ratio_sq                6.725 HIGHLY SKEWED  
+Shear_Span_Ratio_sq            5.254 HIGHLY SKEWED  
+Mean_Rho_Ratio                 1.969 HIGHLY SKEWED  
+Max_Rho_Ratio                  2.368 HIGHLY SKEWED  
+fc_MPa_by_Failure_mean        -2.948 HIGHLY SKEWED  
+fc_MPa_Failure_diff           -2.998 HIGHLY SKEWED  
+Axial_Load_Ratio_by_Failure_mean      2.971 HIGHLY SKEWED  
+Axial_Load_Ratio_Failure_diff      2.970 HIGHLY SKEWED  
+Aspect_Ratio_by_Failure_mean     -2.973 HIGHLY SKEWED  
+Aspect_Ratio_Failure_diff      2.974 HIGHLY SKEWED  
+fc_MPa_by_Section_mean         1.637 HIGHLY SKEWED  
+Total_Rho_by_Section_mean     -1.082 HIGHLY SKEWED  
+
+>> 71 highly skewed features (|skew| > 1.0)
+
+[5c] Comparing Transformation Strategies...
+
+======================================================================
+COMPARING TRANSFORMATION STRATEGIES
+======================================================================
+
+======================================================================
+SKEWNESS ANALYSIS
+======================================================================
+Feature                     Skewness Status         
+--------------------------------------------------
+Height_mm                      1.730 HIGHLY SKEWED  
+Curvature_Type                 2.632 HIGHLY SKEWED  
+Axial_Load_Ratio              21.710 HIGHLY SKEWED  
+fc_MPa                         1.793 HIGHLY SKEWED  
+rho_bl_pct                     2.692 HIGHLY SKEWED  
+fybl_MPa                       1.553 HIGHLY SKEWED  
+rho_t_pct                      1.276 HIGHLY SKEWED  
+fy_MPa                         1.645 HIGHLY SKEWED  
+rho_l_pct                      3.590 HIGHLY SKEWED  
+fyl_MPa                        1.693 HIGHLY SKEWED  
+lw_tw                          1.624 HIGHLY SKEWED  
+rho_l_fyl_fc                   7.837 HIGHLY SKEWED  
+rho_t_fyt_fc                   2.236 HIGHLY SKEWED  
+rho_sh_fysh_fc                 2.312 HIGHLY SKEWED  
+rho_bl_fybl_fc                 2.326 HIGHLY SKEWED  
+Max_Shear_Force_kN             1.435 HIGHLY SKEWED  
+V_sqrt_fc                      1.047 HIGHLY SKEWED  
+Area_mm2                       1.321 HIGHLY SKEWED  
+Total_Rho                      2.744 HIGHLY SKEWED  
+Sum_Rho_Ratio                  1.969 HIGHLY SKEWED  
+fc_x_ALR                      20.835 HIGHLY SKEWED  
+AR_x_SSR                       6.389 HIGHLY SKEWED  
+Vc_proxy                       1.481 HIGHLY SKEWED  
+Vs_proxy                       2.508 HIGHLY SKEWED  
+Mn_proxy                       5.030 HIGHLY SKEWED  
+Shear_Flex_Ratio              16.934 HIGHLY SKEWED  
+Slenderness                    2.049 HIGHLY SKEWED  
+Axial_Stress                  20.835 HIGHLY SKEWED  
+Volume_mm3                     2.560 HIGHLY SKEWED  
+Surface_Area                   1.744 HIGHLY SKEWED  
+Section_Modulus                2.636 HIGHLY SKEWED  
+Moment_Inertia                 3.657 HIGHLY SKEWED  
+Rho_L_T_Ratio                  7.529 HIGHLY SKEWED  
+Rho_Std                        2.726 HIGHLY SKEWED  
+Rho_Max                        2.821 HIGHLY SKEWED  
+Rho_Min                        1.105 HIGHLY SKEWED  
+Rho_Range                      2.728 HIGHLY SKEWED  
+Omega_l                        7.837 HIGHLY SKEWED  
+Omega_t                        2.227 HIGHLY SKEWED  
+fc_MPa_x_Axial_Load_Ratio     20.835 HIGHLY SKEWED  
+fc_MPa_div_Axial_Load_Ratio      1.915 HIGHLY SKEWED  
+fc_MPa_x_Aspect_Ratio          1.958 HIGHLY SKEWED  
+fc_MPa_div_Aspect_Ratio        1.821 HIGHLY SKEWED  
+fc_MPa_x_Shear_Span_Ratio      1.809 HIGHLY SKEWED  
+fc_MPa_div_Shear_Span_Ratio      1.893 HIGHLY SKEWED  
+Aspect_Ratio_x_Axial_Load_Ratio     21.744 HIGHLY SKEWED  
+Aspect_Ratio_div_Axial_Load_Ratio      2.116 HIGHLY SKEWED  
+Shear_Span_Ratio_x_Axial_Load_Ratio     21.451 HIGHLY SKEWED  
+Shear_Span_Ratio_div_Axial_Load_Ratio      2.292 HIGHLY SKEWED  
+Aspect_Ratio_x_Shear_Span_Ratio      6.389 HIGHLY SKEWED  
+Aspect_Ratio_div_Shear_Span_Ratio      2.862 HIGHLY SKEWED  
+Total_Rho_x_fc_MPa             2.700 HIGHLY SKEWED  
+Total_Rho_div_fc_MPa           2.239 HIGHLY SKEWED  
+Slenderness_x_Axial_Load_Ratio     19.990 HIGHLY SKEWED  
+Slenderness_div_Axial_Load_Ratio      2.497 HIGHLY SKEWED  
+fc_MPa_sq                      3.159 HIGHLY SKEWED  
+fc_MPa_sqrt                    1.106 HIGHLY SKEWED  
+Axial_Load_Ratio_sq           23.996 HIGHLY SKEWED  
+Axial_Load_Ratio_sqrt          3.793 HIGHLY SKEWED  
+Aspect_Ratio_sq                6.725 HIGHLY SKEWED  
+Shear_Span_Ratio_sq            5.254 HIGHLY SKEWED  
+Mean_Rho_Ratio                 1.969 HIGHLY SKEWED  
+Max_Rho_Ratio                  2.368 HIGHLY SKEWED  
+fc_MPa_by_Failure_mean        -2.948 HIGHLY SKEWED  
+fc_MPa_Failure_diff           -2.998 HIGHLY SKEWED  
+Axial_Load_Ratio_by_Failure_mean      2.971 HIGHLY SKEWED  
+Axial_Load_Ratio_Failure_diff      2.970 HIGHLY SKEWED  
+Aspect_Ratio_by_Failure_mean     -2.973 HIGHLY SKEWED  
+Aspect_Ratio_Failure_diff      2.974 HIGHLY SKEWED  
+fc_MPa_by_Section_mean         1.637 HIGHLY SKEWED  
+Total_Rho_by_Section_mean     -1.082 HIGHLY SKEWED  
+
+>> 71 highly skewed features (|skew| > 1.0)
+
+--- Baseline (no transformation) ---
+  CV RMSE: 2.2483
+
+--- Transformation Methods ---
+
+Transformed 70 features using 'log' method
+  log             CV RMSE: 2.1655
+
+Transformed 70 features using 'sqrt' method
+  sqrt            CV RMSE: 2.2296
+
+Transformed 70 features using 'boxcox' method
+  boxcox          CV RMSE: 2.2642
+
+Transformed 70 features using 'yeojohnson' method
+  yeojohnson      CV RMSE: 2.2570
+
+--- Outlier Handling Methods ---
+
+Handled outliers using 'clip' method
+  - Total outliers treated: 830
+  clip            CV RMSE: 2.1762
+
+Handled outliers using 'iqr' method
+  - Total outliers treated: 3171
+  iqr             CV RMSE: 2.1219
+
+Handled outliers using 'winsorize' method
+  - Total outliers treated: 746
+  winsorize       CV RMSE: 2.1875
+
+Handled outliers using 'robust_zscore' method
+  - Total outliers treated: 4585
+  robust_zscore   CV RMSE: 2.1606
+
+--- Combined (transform + outlier) ---
+
+Transformed 70 features using 'yeojohnson' method
+
+Handled outliers using 'iqr' method
+  - Total outliers treated: 1378
+  yeojohnson+iqr  CV RMSE: 2.0947
+
+>> Best strategy: combined_yeo_iqr (RMSE: 2.0947)
+
+[5d] Applying Transformations...
+
+Transformed 70 features using 'yeojohnson' method
+
+[5e] Handling Outliers...
+
+Handled outliers using 'iqr' method
+  - Total outliers treated: 1378
+
+Distribution plots saved to distributions.png
+
+Features: 85
+Samples: 579
+
+[6] Comparing Normalization Methods...
+
+======================================================================
+COMPARING NORMALIZATION METHODS
+======================================================================
+standard     CV RMSE: 2.2927
+minmax       CV RMSE: 2.2965
+robust       CV RMSE: 2.3059
+quantile     CV RMSE: 2.2948
+
+>> Best normalization: standard
+
+[7] Preparing final dataset...
+Train: 463, Test: 116
+
+[8] Comparing Data Augmentation Strategies...
+
+======================================================================
+COMPARING DATA AUGMENTATION STRATEGIES
+======================================================================
+
+Testing none...
+  CV RMSE: 1.5383 (+/- 0.2348)
+
+Testing noise...
+
+[Data Augmentation] Method: noise, Original samples: 463
+  Augmented samples: 926 (463 new)
+  CV RMSE: 1.0942 (+/- 0.1665)
+
+Testing smogn...
+
+[Data Augmentation] Method: smogn, Original samples: 463
+  Augmented samples: 465 (2 new)
+  CV RMSE: 1.5577 (+/- 0.2363)
+
+Testing mixup...
+
+[Data Augmentation] Method: mixup, Original samples: 463
+  Augmented samples: 694 (231 new)
+  CV RMSE: 1.3517 (+/- 0.1114)
+
+Testing bootstrap...
+
+[Data Augmentation] Method: bootstrap, Original samples: 463
+  Augmented samples: 926 (463 new)
+  CV RMSE: 1.0947 (+/- 0.0979)
+
+>> Best augmentation: noise
+
+[8b] Applying noise augmentation...
+
+[Data Augmentation] Method: noise, Original samples: 463
+  Augmented samples: 926 (463 new)
+
+======================================================================
+[8] TRAINING BASELINE MODELS
+======================================================================
+
+--- Random Forest ---
+Train RMSE: 0.4224, Test RMSE: 1.3288
+Train R²: 0.9895, Test R²: 0.9177
+
+--- XGBoost ---
+Train RMSE: 0.0974, Test RMSE: 1.1842
+Train R²: 0.9994, Test R²: 0.9346
+
+======================================================================
+[9] TRAINING NEURAL ADDITIVE MODEL (NAM)
+======================================================================
+
+Training NAM with 85 feature networks...
+(This may take 5-15 minutes depending on feature count)
+  Trained 10/85 feature networks...
+  Trained 20/85 feature networks...
+  Trained 30/85 feature networks...
+  Trained 40/85 feature networks...
+  Trained 50/85 feature networks...
+  Trained 60/85 feature networks...
+  Trained 70/85 feature networks...
+  Trained 80/85 feature networks...
+  Trained 85/85 feature networks... Done!
+
+Train RMSE: 1.5294, Test RMSE: 1.9771
+Train R²: 0.8619, Test R²: 0.8177
+
+======================================================================
+[10] TRAINING EXPLAINABLE BOOSTING MACHINE (EBM)
+======================================================================
+
+Training Explainable Boosting Machine (EBM)...
+  (captures main effects + pairwise interactions)
+
+  Top 10 important terms (features + interactions):
+    1. Ab_Ag: 0.5066
+    2. Total_Rho_by_Section_mean: 0.4056
+    3. Walls_Cross_Section: 0.3884
+    4. Axial_Load_Ratio_Failure_diff: 0.2195
+    5. rho_t_pct: 0.2190
+    6. rho_l_pct: 0.2083
+    7. Rho_Std: 0.2074
+    8. Max_Rho_Ratio: 0.2061
+    9. fybl_MPa: 0.1994
+    10. Rho_Range: 0.1904
+
+Train RMSE: 0.2276, Test RMSE: 1.3713
+Train R²: 0.9969, Test R²: 0.9123
+
+[10] Generating Visualizations...
+
+Model comparison plots saved to model_comparison.png
+
+Feature importance plot saved to rf_importance.png
+
+Feature importance plot saved to xgb_importance.png
+
+NAM interpretability plots saved to nam_interpretability.png
+
+EBM interpretability plots saved to ebm_interpretability.png
+
+======================================================================
+FEATURE IMPORTANCE BY MODEL (top-15)
+======================================================================
+
+  Random Forest:
+     1. Axial_Load_Ratio_Failure_diff (0.1707)
+     2. Walls_Cross_Section (0.1320)
+     3. Aspect_Ratio_sqrt (0.1183)
+     4. Total_Rho_by_Section_mean (0.0563)
+     5. Failure_Type (0.0364)
+     6. Aspect_Ratio_by_Failure_mean (0.0324)
+     7. Aspect_Ratio_div_Axial_Load_Ratio (0.0310)
+     8. Aspect_Ratio_sq (0.0288)
+     9. rho_t_pct (0.0236)
+    10. Aspect_Ratio_x_Shear_Span_Ratio (0.0201)
+    11. rho_l_pct (0.0197)
+    12. Total_Rho (0.0184)
+    13. Ab_Ag (0.0157)
+    14. AR_x_SSR (0.0145)
+    15. Shear_Flex_Ratio (0.0129)
+
+  XGBoost:
+     1. Aspect_Ratio_sqrt (0.5310)
+     2. Axial_Load_Ratio_Failure_diff (0.0723)
+     3. Walls_Cross_Section (0.0537)
+     4. Total_Rho_by_Section_mean (0.0395)
+     5. Aspect_Ratio_x_Shear_Span_Ratio (0.0368)
+     6. Aspect_Ratio_by_Failure_mean (0.0235)
+     7. Shear_Span_Ratio_div_Axial_Load_Ratio (0.0150)
+     8. AR_x_SSR (0.0123)
+     9. Aspect_Ratio (0.0122)
+    10. Aspect_Ratio_div_Axial_Load_Ratio (0.0122)
+    11. rho_t_pct (0.0117)
+    12. Volume_mm3 (0.0096)
+    13. Total_Rho (0.0079)
+    14. Max_Rho_Ratio (0.0079)
+    15. rho_l_pct (0.0071)
+
+  NAM (mean |contribution|):
+     1. Surface_Area (16.0893)
+     2. Volume_mm3 (14.3507)
+     3. Section_Modulus (13.9927)
+     4. Area_mm2 (10.7366)
+     5. Shear_Span_Ratio (9.1618)
+     6. Shear_Span_Ratio_sq (8.5791)
+     7. Total_Rho (7.6727)
+     8. Rho_Max (7.2096)
+     9. Sum_Rho_Ratio (6.6598)
+    10. Aspect_Ratio_div_Axial_Load_Ratio (6.6320)
+    11. Walls_Cross_Section (5.0358)
+    12. Axial_Stress (4.7049)
+    13. fc_MPa_sq (4.5419)
+    14. Length_mm (4.4094)
+    15. rho_bl_fybl_fc (4.3541)
+
+  EBM (main-effect terms):
+     1. Ab_Ag (0.5066)
+     2. Total_Rho_by_Section_mean (0.4056)
+     3. Walls_Cross_Section (0.3884)
+     4. Axial_Load_Ratio_Failure_diff (0.2195)
+     5. rho_t_pct (0.2190)
+     6. rho_l_pct (0.2083)
+     7. Rho_Std (0.2074)
+     8. Max_Rho_Ratio (0.2061)
+     9. fybl_MPa (0.1994)
+    10. Rho_Range (0.1904)
+    11. rho_bl_fybl_fc (0.1883)
+    12. Shear_Span_Ratio_div_Axial_Load_Ratio (0.1712)
+    13. lw_tw (0.1668)
+    14. fc_MPa_Failure_diff (0.1659)
+    15. Height_mm (0.1652)
+
+  Saved to feature_importance_by_model.csv
+
+======================================================================
+FINAL RESULTS SUMMARY
+======================================================================
+        Model  Train_RMSE  Test_RMSE  Train_R2  Test_R2  Train_MAE  Test_MAE
+Random Forest    0.422435   1.328850  0.989464 0.917664   0.282039  0.965496
+      XGBoost    0.097396   1.184164  0.999440 0.934618   0.048730  0.834124
+          NAM    1.529446   1.977131  0.861887 0.817733   1.200870  1.461710
+          EBM    0.227641   1.371321  0.996940 0.912317   0.154482  1.006503
+
+Results saved to model_results.csv
